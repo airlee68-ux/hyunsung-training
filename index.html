@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>현성이의 훈련 플랜 🏀</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:-apple-system,BlinkMacSystemFont,'Noto Sans KR',sans-serif;background:#f5f5f7;color:#1a1a1a;min-height:100vh;}
+.topbar{background:#fff;border-bottom:1px solid #e8e8e8;padding:16px 16px 12px;position:sticky;top:0;z-index:10;}
+.topbar-title{font-size:18px;font-weight:600;color:#1a1a1a;display:flex;align-items:center;gap:8px;}
+.topbar-title span{font-size:20px;}
+.topbar-sub{font-size:12px;color:#888;margin-top:3px;}
+.phase-pills{display:flex;gap:6px;padding:12px 16px;background:#fff;border-bottom:1px solid #e8e8e8;}
+.pill{flex:1;text-align:center;padding:8px 4px;border-radius:10px;border:1px solid #ddd;font-size:12px;color:#888;cursor:pointer;transition:all 0.15s;line-height:1.4;}
+.pill.active{background:#EEEDFE;border-color:#AFA9EC;color:#3C3489;font-weight:600;}
+.progress-bar-wrap{padding:12px 16px;background:#fff;border-bottom:1px solid #e8e8e8;}
+.progress-label{display:flex;justify-content:space-between;font-size:12px;color:#888;margin-bottom:6px;}
+.bar-bg{height:6px;background:#f0f0f0;border-radius:3px;overflow:hidden;}
+.bar-fill{height:6px;background:#7F77DD;border-radius:3px;transition:width 0.4s;}
+.day-nav{display:flex;gap:6px;padding:12px 16px;overflow-x:auto;background:#fff;border-bottom:1px solid #e8e8e8;-webkit-overflow-scrolling:touch;}
+.day-nav::-webkit-scrollbar{display:none;}
+.day-btn{min-width:46px;height:54px;border-radius:10px;border:1px solid #ddd;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;gap:3px;background:#fff;transition:all 0.15s;flex-shrink:0;}
+.day-btn.active{background:#EEEDFE;border-color:#7F77DD;}
+.day-btn.done{background:#E1F5EE;border-color:#5DCAA5;}
+.d-name{font-size:11px;color:#888;font-weight:500;}
+.d-icon{font-size:16px;}
+.day-btn.active .d-name{color:#3C3489;}
+.day-btn.done .d-name{color:#0F6E56;}
+.content{padding:12px 16px 100px;}
+.day-header{background:#fff;border-radius:12px;border:1px solid #e8e8e8;padding:14px;margin-bottom:10px;}
+.day-title{font-size:15px;font-weight:600;color:#1a1a1a;}
+.day-tip{font-size:12px;color:#888;margin-top:5px;line-height:1.5;}
+.session-card{background:#fff;border-radius:12px;border:1px solid #e8e8e8;padding:14px;margin-bottom:8px;}
+.session-top{display:flex;align-items:center;gap:10px;margin-bottom:10px;}
+.session-icon{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.s-post .session-icon{background:#EEEDFE;}
+.s-def .session-icon{background:#E1F5EE;}
+.s-phys .session-icon{background:#FAECE7;}
+.s-speed .session-icon{background:#FAEEDA;}
+.s-rest .session-icon{background:#f0f0f0;}
+.session-name{font-size:14px;font-weight:600;color:#1a1a1a;}
+.session-type{font-size:11px;color:#888;margin-top:2px;}
+.drill-list{display:flex;flex-direction:column;gap:6px;}
+.drill-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:8px;background:#f8f8f8;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background 0.1s;}
+.drill-item.checked{background:#E1F5EE;}
+.drill-cb{width:22px;height:22px;border-radius:50%;border:1.5px solid #ccc;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all 0.15s;font-size:13px;}
+.drill-item.checked .drill-cb{background:#1D9E75;border-color:#1D9E75;color:#fff;}
+.drill-text{font-size:13px;color:#1a1a1a;flex:1;line-height:1.4;}
+.drill-item.checked .drill-text{color:#888;text-decoration:line-through;}
+.drill-duration{font-size:11px;color:#aaa;white-space:nowrap;}
+.done-banner{background:#E1F5EE;border:1px solid #5DCAA5;border-radius:12px;padding:16px;text-align:center;margin-top:10px;}
+.done-banner p{font-size:15px;font-weight:600;color:#085041;margin-bottom:4px;}
+.done-banner span{font-size:12px;color:#0F6E56;}
+.bottombar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e8e8e8;padding:12px 16px;padding-bottom:calc(12px + env(safe-area-inset-bottom));}
+.complete-btn{width:100%;padding:14px;border-radius:12px;background:#7F77DD;border:none;color:#fff;font-size:15px;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity 0.15s;}
+.complete-btn:active{opacity:0.85;}
+.complete-btn:disabled{background:#e0e0e0;color:#aaa;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-title"><span>🏀</span>현성이의 훈련 플랜</div>
+  <div class="topbar-sub">고려대 농구부 · 센터 포지션 · 3개월 플랜</div>
+</div>
+
+<div class="phase-pills">
+  <div class="pill active" onclick="setPhase(0,this)">1단계<br><span style="font-size:10px;font-weight:400;">기초 체력</span></div>
+  <div class="pill" onclick="setPhase(1,this)">2단계<br><span style="font-size:10px;font-weight:400;">기술 심화</span></div>
+  <div class="pill" onclick="setPhase(2,this)">3단계<br><span style="font-size:10px;font-weight:400;">실전 통합</span></div>
+</div>
+
+<div class="progress-bar-wrap">
+  <div class="progress-label"><span id="prog-label">이번 단계 진행률</span><span id="prog-pct">0%</span></div>
+  <div class="bar-bg"><div class="bar-fill" id="prog-bar" style="width:0%"></div></div>
+</div>
+
+<div class="day-nav" id="day-nav"></div>
+<div class="content" id="content-area"></div>
+
+<div class="bottombar">
+  <button class="complete-btn" id="complete-btn" onclick="completeDay()">오늘 훈련 완료 체크 ✓</button>
+</div>
+
+<script>
+const PLANS=[
+  {
+    phase:"1단계 · 기초 체력 & 폼 재건",
+    days:[
+      {name:"월",label:"웨이트 + 포스트 기초",tip:"무리하지 말고 폼 위주로. 코어 집중!",sessions:[
+        {type:"s-phys",icon:"🏋️",name:"웨이트 — 하체·코어",cat:"체력/피지컬",drills:[
+          {t:"스쿼트 5세트×8회",d:"40분"},{t:"데드리프트 4세트×6회",d:"30분"},{t:"플랭크 3세트×60초",d:"10분"}
+        ]},
+        {type:"s-post",icon:"🏀",name:"포스트 풋워크 기초",cat:"포스트 기술",drills:[
+          {t:"드롭스텝 좌우 각 20회",d:"20분"},{t:"피벗 풋워크 반복",d:"15분"},{t:"골밑 레이업 마무리 30회",d:"15분"}
+        ]}
+      ]},
+      {name:"화",label:"스피드 + 수비 기초",tip:"빠른 발이 센터의 숨겨진 무기!",sessions:[
+        {type:"s-speed",icon:"⚡",name:"래더 드릴",cat:"스피드/민첩",drills:[
+          {t:"2 in 1 out 래더 5세트",d:"15분"},{t:"사이드 스텝 래더 5세트",d:"15분"},{t:"점프 래더 4세트",d:"10분"}
+        ]},
+        {type:"s-def",icon:"🛡️",name:"수비 스탠스·슬라이드",cat:"수비",drills:[
+          {t:"수비 스탠스 자세 교정",d:"10분"},{t:"사이드 슬라이드 왕복 10세트",d:"20분"},{t:"박스아웃 기초 반복",d:"15분"}
+        ]}
+      ]},
+      {name:"수",label:"웨이트 + 슛 연습",tip:"슛 폼을 영상으로 찍어서 확인해봐!",sessions:[
+        {type:"s-phys",icon:"🏋️",name:"웨이트 — 상체·등",cat:"체력/피지컬",drills:[
+          {t:"벤치프레스 4세트×8회",d:"30분"},{t:"풀업 4세트×최대",d:"20분"},{t:"케이블 로우 3세트×10회",d:"15분"}
+        ]},
+        {type:"s-post",icon:"🎯",name:"레이업·마무리 슛",cat:"포스트 기술",drills:[
+          {t:"양손 레이업 각 30회",d:"15분"},{t:"리버스 레이업 20회",d:"10분"},{t:"골밑 뱅크슛 30회",d:"15분"}
+        ]}
+      ]},
+      {name:"목",label:"민첩성 + 박스아웃",tip:"박스아웃 하나가 주전 기회를 만든다!",sessions:[
+        {type:"s-speed",icon:"⚡",name:"콘 드릴 — 방향 전환",cat:"스피드/민첩",drills:[
+          {t:"T자 콘 드릴 6세트",d:"20분"},{t:"5-10-5 셔틀런 6세트",d:"15분"},{t:"3콘 드릴 5세트",d:"15분"}
+        ]},
+        {type:"s-def",icon:"🛡️",name:"박스아웃 기초",cat:"수비",drills:[
+          {t:"정적 박스아웃 포지션 드릴",d:"10분"},{t:"동적 박스아웃 1on1",d:"20분"},{t:"리바운드 점프 30회",d:"10분"}
+        ]}
+      ]},
+      {name:"금",label:"전신 웨이트 + 포스트 1on1",tip:"주말 전 마지막 고강도 — 집중!",sessions:[
+        {type:"s-phys",icon:"🏋️",name:"웨이트 — 전신",cat:"체력/피지컬",drills:[
+          {t:"파워클린 4세트×5회",d:"25분"},{t:"런지 3세트×12회",d:"15분"},{t:"케틀벨 스윙 4세트×15회",d:"20분"}
+        ]},
+        {type:"s-post",icon:"🏀",name:"포스트 1on1 기초",cat:"포스트 기술",drills:[
+          {t:"등지고 볼 받기 드릴 20회",d:"15분"},{t:"숄더 페이크 후 드라이브",d:"15분"},{t:"포스트 1on1 실전 10분",d:"10분"}
+        ]}
+      ]},
+      {name:"토",label:"픽&롤 수비 + 미드레인지",tip:"내일 쉬니까 오늘 조금 더 힘내!",sessions:[
+        {type:"s-def",icon:"🛡️",name:"픽&롤 수비",cat:"수비",drills:[
+          {t:"픽&롤 헤지 수비 드릴",d:"20분"},{t:"드롭 커버리지 연습",d:"15분"},{t:"스위치 타이밍 드릴",d:"15분"}
+        ]},
+        {type:"s-post",icon:"🎯",name:"미드레인지 슛",cat:"포스트 기술",drills:[
+          {t:"엘보우 점프슛 50회",d:"20분"},{t:"페이드어웨이 기초 30회",d:"15분"},{t:"자유투 30회",d:"10분"}
+        ]}
+      ]},
+      {name:"일",label:"완전 휴식 & 회복",tip:"회복도 훈련의 일부. 충분히 쉬어!",sessions:[
+        {type:"s-rest",icon:"😴",name:"액티브 리커버리",cat:"휴식·회복",drills:[
+          {t:"폼롤러 전신 20분",d:"20분"},{t:"정적 스트레칭",d:"20분"},{t:"충분한 수면 & 영양 보충",d:""}
+        ]}
+      ]}
+    ]
+  },
+  {
+    phase:"2단계 · 기술 심화 & 실전 적용",
+    days:[
+      {name:"월",label:"고중량 + 드롭스텝·훅슛",tip:"천천히 정확하게 → 점점 빠르게!",sessions:[
+        {type:"s-phys",icon:"🏋️",name:"웨이트 — 고중량",cat:"체력/피지컬",drills:[
+          {t:"스쿼트 5세트×5회 (최대 중량)",d:"40분"},{t:"루마니안 데드 4세트×6회",d:"25분"},{t:"코어 서킷 3라운드",d:"15분"}
+        ]},
+        {type:"s-post",icon:"🏀",name:"드롭스텝·훅슛",cat:"포스트 기술",drills:[
+          {t:"드롭스텝 좌우 각 30회",d:"15분"},{t:"훅슛 (좌우) 각 30회",d:"20분"},{t:"드롭스텝→훅슛 연결 20회",d:"15분"}
+        ]}
+      ]},
+      {name:"화",label:"수직점프 + 헬프 수비",tip:"점프력이 블락과 리바운드를 바꾼다!",sessions:[
+        {type:"s-speed",icon:"⬆️",name:"수직점프 — 박스점프",cat:"스피드/민첩",drills:[
+          {t:"박스점프 5세트×8회",d:"20분"},{t:"뎁스점프 4세트×6회",d:"15분"},{t:"리바운드 점프 서킷 3라운드",d:"15분"}
+        ]},
+        {type:"s-def",icon:"🛡️",name:"헬프 수비·로테이션",cat:"수비",drills:[
+          {t:"헬프&리커버 3on2 드릴",d:"20분"},{t:"로테이션 수비 콜 연습",d:"15분"},{t:"블락 타이밍 드릴",d:"10분"}
+        ]}
+      ]},
+      {name:"수",label:"페이드어웨이 + 블락 타이밍",tip:"블락은 타이밍이 전부. 성급하게 뛰지 마!",sessions:[
+        {type:"s-post",icon:"🎯",name:"페이드어웨이·뱅크슛",cat:"포스트 기술",drills:[
+          {t:"페이드어웨이 좌우 각 30회",d:"20분"},{t:"뱅크슛 보드 활용 40회",d:"15분"},{t:"숄더페이크→페이드어웨이 20회",d:"15분"}
+        ]},
+        {type:"s-def",icon:"✋",name:"블락 타이밍 연습",cat:"수비",drills:[
+          {t:"블락 타이밍 영상 분석",d:"10분"},{t:"파트너 블락 드릴 30회",d:"20분"},{t:"강제 점프 유도 후 버티기",d:"10분"}
+        ]}
+      ]},
+      {name:"목",label:"스프린트 + 픽&롤 공격",tip:"스크린 받고 나서 빠르게 포지션 잡기!",sessions:[
+        {type:"s-speed",icon:"⚡",name:"스프린트 인터벌",cat:"스피드/민첩",drills:[
+          {t:"20m 전력 스프린트 10회",d:"20분"},{t:"90초 인터벌 런닝 8세트",d:"25분"},{t:"트랜지션 달리기 드릴",d:"15분"}
+        ]},
+        {type:"s-post",icon:"🏀",name:"픽&롤 공격 수신",cat:"포스트 기술",drills:[
+          {t:"픽&팝 포지션 잡기",d:"15분"},{t:"픽&롤 다이브 레이업",d:"15분"},{t:"롤맨 위치서 볼 받기 드릴",d:"10분"}
+        ]}
+      ]},
+      {name:"금",label:"웨이트 + 1on1 수비 실전",tip:"수비에서 신뢰받는 선수가 주전이 된다!",sessions:[
+        {type:"s-phys",icon:"🏋️",name:"웨이트 — 전신",cat:"체력/피지컬",drills:[
+          {t:"클린&프레스 4세트×5회",d:"25분"},{t:"불가리안 스쿼트 3세트×10회",d:"20분"},{t:"메디신볼 슬램 4세트×12회",d:"15분"}
+        ]},
+        {type:"s-def",icon:"🛡️",name:"1on1 수비 실전",cat:"수비",drills:[
+          {t:"포스트 1on1 수비 10분",d:"10분"},{t:"페리미터→포스트 수비 전환",d:"15분"},{t:"파울 없이 수비하기 드릴",d:"15분"}
+        ]}
+      ]},
+      {name:"토",label:"포스트 5무브 + 팀 수비",tip:"5가지 무브를 자유자재로 — 오늘 다 써봐!",sessions:[
+        {type:"s-post",icon:"⭐",name:"포스트 5무브 시나리오",cat:"포스트 기술",drills:[
+          {t:"드롭스텝→훅슛 20회",d:"15분"},{t:"페이드어웨이→뱅크슛 20회",d:"15분"},{t:"픽&롤 수신→레이업 20회",d:"15분"}
+        ]},
+        {type:"s-def",icon:"👥",name:"팀 수비 전술",cat:"수비",drills:[
+          {t:"존 수비 로테이션 5on5",d:"25분"},{t:"수비 콜 & 커뮤니케이션",d:"10분"},{t:"수비 후 트랜지션 드릴",d:"10분"}
+        ]}
+      ]},
+      {name:"일",label:"회복 + 영상 분석",tip:"이번 주 훈련 영상 보면서 폼 교정해!",sessions:[
+        {type:"s-rest",icon:"🎬",name:"액티브 리커버리 + 영상 분석",cat:"휴식·회복",drills:[
+          {t:"폼롤러 & 스트레칭 30분",d:"30분"},{t:"이번 주 훈련 영상 분석",d:"20분"},{t:"다음 주 목표 설정",d:"10분"}
+        ]}
+      ]}
+    ]
+  },
+  {
+    phase:"3단계 · 실전 통합 & 주전 어필",
+    days:[
+      {name:"월",label:"유지 웨이트 + 포스트 고강도",tip:"체력은 유지하면서 기술에 집중!",sessions:[
+        {type:"s-phys",icon:"🏋️",name:"유지 웨이트",cat:"체력/피지컬",drills:[
+          {t:"스쿼트 3세트×5회 (유지)",d:"20분"},{t:"벤치 3세트×5회 (유지)",d:"20분"},{t:"코어 15분",d:"15분"}
+        ]},
+        {type:"s-post",icon:"🔥",name:"포스트 고강도 1on1",cat:"포스트 기술",drills:[
+          {t:"2분 연속 포스트 공격 드릴",d:"20분"},{t:"수비수 있는 상황 1on1 10분",d:"10분"},{t:"압박 상황 슛 결정 훈련",d:"15분"}
+        ]}
+      ]},
+      {name:"화",label:"팀 수비 + 스프린트",tip:"팀 수비 콜을 큰 소리로 — 존재감을 보여!",sessions:[
+        {type:"s-def",icon:"👥",name:"팀 수비 드릴",cat:"수비",drills:[
+          {t:"5on5 팀 수비 집중 드릴",d:"30분"},{t:"수비 헬프 콜 10분",d:"10분"},{t:"리바운드 후 아웃렛 패스",d:"15분"}
+        ]},
+        {type:"s-speed",icon:"⚡",name:"스프린트·전환",cat:"스피드/민첩",drills:[
+          {t:"수비→공격 트랜지션 스프린트",d:"15분"},{t:"코트 엔드투엔드 반복 6회",d:"10분"},{t:"수직점프 유지 드릴",d:"10분"}
+        ]}
+      ]},
+      {name:"수",label:"5on5 실전 집중",tip:"실전이 최고의 훈련. 오늘은 다 써봐!",sessions:[
+        {type:"s-post",icon:"🏀",name:"5on5 실전 — 공격 집중",cat:"포스트 기술",drills:[
+          {t:"포스트 무브 실전 사용 20분",d:"20분"},{t:"픽&롤 수신 적극 요구",d:"15분"},{t:"빠른 의사결정 훈련",d:"10분"}
+        ]},
+        {type:"s-def",icon:"🛡️",name:"5on5 실전 — 수비 집중",cat:"수비",drills:[
+          {t:"상대 에이스 마크맨 수비",d:"20분"},{t:"블락·리바운드 박스아웃 집중",d:"15분"},{t:"수비 후 빠른 전환",d:"10분"}
+        ]}
+      ]},
+      {name:"목",label:"회복 웨이트 + 블락·리바운드",tip:"목요일은 살짝 빼고 — 몸 상태 체크!",sessions:[
+        {type:"s-phys",icon:"💚",name:"회복 웨이트",cat:"체력/피지컬",drills:[
+          {t:"가벼운 전신 서킷 2라운드",d:"25분"},{t:"밴드 운동 (힙·어깨)",d:"15분"},{t:"아이싱 & 스트레칭",d:"15분"}
+        ]},
+        {type:"s-def",icon:"✋",name:"블락·리바운드 실전 타이밍",cat:"수비",drills:[
+          {t:"블락 타이밍 실전 드릴 20회",d:"15분"},{t:"리바운드 박스아웃 10분",d:"10분"},{t:"아웃렛 패스 연결까지 반복",d:"10분"}
+        ]}
+      ]},
+      {name:"금",label:"약점 보완 + 민첩 유지",tip:"주말 스크리미지 전 마지막 점검!",sessions:[
+        {type:"s-post",icon:"🎯",name:"약점 집중 보완",cat:"포스트 기술",drills:[
+          {t:"가장 못하는 무브 집중 30분",d:"30분"},{t:"코치 피드백 반영 교정",d:"20분"},{t:"자유투 40회",d:"15분"}
+        ]},
+        {type:"s-speed",icon:"⚡",name:"민첩성 유지",cat:"스피드/민첩",drills:[
+          {t:"래더 드릴 유지 5세트",d:"15분"},{t:"콘 드릴 방향 전환 5세트",d:"15분"},{t:"스프린트 6회",d:"10분"}
+        ]}
+      ]},
+      {name:"토",label:"팀 스크리미지 — 풀게임",tip:"오늘이 주전 어필의 날! 허슬 보여줘!",sessions:[
+        {type:"s-post",icon:"🏆",name:"팀 스크리미지 풀게임",cat:"실전 통합",drills:[
+          {t:"워밍업 & 팀 미팅",d:"20분"},{t:"풀게임 스크리미지 (40분)",d:"40분"},{t:"쿨다운 & 코치 피드백 메모",d:"15분"}
+        ]}
+      ]},
+      {name:"일",label:"완전 휴식 — 멘탈 리셋",tip:"몸도 머리도 완전 리셋. 충전하자!",sessions:[
+        {type:"s-rest",icon:"🌙",name:"완전 휴식",cat:"휴식·회복",drills:[
+          {t:"충분한 수면 (8시간 이상)",d:""},{t:"좋아하는 음식으로 영양 보충",d:""},{t:"다음 주 목표 마음속으로 설정",d:""}
+        ]}
+      ]}
+    ]
+  }
+];
+
+let curPhase=0,curDay=0;
+const checked={};
+const STORE_KEY='hs_training_v1';
+
+function saveData(){try{localStorage.setItem(STORE_KEY,JSON.stringify({checked,curPhase,curDay}));}catch(e){}}
+function loadData(){try{const d=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');if(d.checked)Object.assign(checked,d.checked);if(d.curPhase!=null)curPhase=d.curPhase;if(d.curDay!=null)curDay=d.curDay;}catch(e){}}
+
+function key(p,d,s,i){return `${p}-${d}-${s}-${i}`;}
+
+function setPhase(p,el){
+  curPhase=p;curDay=0;
+  document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+  renderDayNav();renderContent();updateProgress();saveData();
+}
+
+function setDay(d){
+  curDay=d;renderContent();
+  document.querySelectorAll('.day-btn').forEach((b,i)=>b.classList.toggle('active',i===d));
+}
+
+function renderDayNav(){
+  const nav=document.getElementById('day-nav');
+  const days=PLANS[curPhase].days;
+  nav.innerHTML=days.map((d,i)=>{
+    const allDrills=d.sessions.flatMap((s,si)=>s.drills.map((_,di)=>key(curPhase,i,si,di)));
+    const done=allDrills.length>0&&allDrills.every(k=>checked[k]);
+    return `<div class="day-btn${i===curDay?' active':''}${done?' done':''}" onclick="setDay(${i})">
+      <span class="d-name">${d.name}</span>
+      <span class="d-icon">${done?'✅':'⭕'}</span>
+    </div>`;
+  }).join('');
+}
+
+function renderContent(){
+  const day=PLANS[curPhase].days[curDay];
+  let html=`<div class="day-header"><div class="day-title">${day.label}</div><div class="day-tip">💬 ${day.tip}</div></div>`;
+  day.sessions.forEach((s,si)=>{
+    html+=`<div class="session-card ${s.type}">
+      <div class="session-top">
+        <div class="session-icon">${s.icon}</div>
+        <div><div class="session-name">${s.name}</div><div class="session-type">${s.cat}</div></div>
+      </div>
+      <div class="drill-list">`;
+    s.drills.forEach((dr,di)=>{
+      const k=key(curPhase,curDay,si,di);
+      const ck=checked[k]?'checked':'';
+      html+=`<div class="drill-item ${ck}" onclick="toggleDrill(${si},${di})">
+        <div class="drill-cb">${checked[k]?'✓':''}</div>
+        <span class="drill-text">${dr.t}</span>
+        ${dr.d?`<span class="drill-duration">${dr.d}</span>`:''}
+      </div>`;
+    });
+    html+=`</div></div>`;
+  });
+
+  const allDrills=day.sessions.flatMap((s,si)=>s.drills.map((_,di)=>key(curPhase,curDay,si,di)));
+  const allDone=allDrills.every(k=>checked[k]);
+  if(allDone){
+    html+=`<div class="done-banner"><p>🏆 오늘 훈련 완료!</p><span>훌륭해, 현성아! 내일도 파이팅 🏀</span></div>`;
+  }
+
+  document.getElementById('content-area').innerHTML=html;
+  const btn=document.getElementById('complete-btn');
+  btn.textContent=allDone?'✅ 완료됨':'오늘 훈련 완료 체크 ✓';
+  btn.disabled=allDone;
+}
+
+function toggleDrill(si,di){
+  const k=key(curPhase,curDay,si,di);
+  checked[k]=!checked[k];
+  renderDayNav();renderContent();updateProgress();saveData();
+}
+
+function updateProgress(){
+  const days=PLANS[curPhase].days;
+  const total=days.reduce((a,d,i)=>a+d.sessions.reduce((b,s)=>b+s.drills.length,0),0);
+  const done=days.reduce((a,d,i)=>a+d.sessions.reduce((b,s,si)=>b+s.drills.filter((_,di)=>checked[key(curPhase,i,si,di)]).length,0),0);
+  const pct=total>0?Math.round(done/total*100):0;
+  document.getElementById('prog-pct').textContent=pct+'%';
+  document.getElementById('prog-bar').style.width=pct+'%';
+}
+
+function completeDay(){
+  const day=PLANS[curPhase].days[curDay];
+  day.sessions.forEach((s,si)=>s.drills.forEach((_,di)=>{checked[key(curPhase,curDay,si,di)]=true;}));
+  renderDayNav();renderContent();updateProgress();saveData();
+}
+
+loadData();
+document.querySelectorAll('.pill')[curPhase].classList.add('active');
+document.querySelectorAll('.pill').forEach((p,i)=>p.classList.toggle('active',i===curPhase));
+renderDayNav();renderContent();updateProgress();
+</script>
+</body>
+</html>
